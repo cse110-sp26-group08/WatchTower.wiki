@@ -4,10 +4,10 @@ Welcome to the WatchTower project wiki. This wiki explains what WatchTower does,
 
 ## Wiki Pages
 
-* [[Home](https://chatgpt.com/c/Home)]
-* [[Local Setup](https://chatgpt.com/c/Local-Setup)]
-* [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)]
-* [[Testing](https://chatgpt.com/c/Testing)]
+* [Home](https://chatgpt.com/c/Home)
+* [Local Setup](https://chatgpt.com/c/Local-Setup)
+* [Setting up collector](https://chatgpt.com/c/Setting-up-collector)
+* [Testing](https://chatgpt.com/c/Testing)
 
 ## Project Overview
 
