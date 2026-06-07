@@ -370,28 +370,3 @@ const baseUrl = "http://localhost:3000";
 
 If WatchTower is not running on `localhost:3000`, change this value to the correct backend URL.
 
-### Errors Are Not Showing Up
-
-Make sure the error is actually unhandled.
-
-This will be captured:
-
-```js
-throw new Error("Captured error");
-```
-
-This may not appear as an unhandled error because it is caught:
-
-```js
-try {
-  throw new Error("Caught error");
-} catch (error) {
-  console.log(error);
-}
-```
-
-### API Latency Is Not Showing Up
-
-The collector tracks requests made with `fetch()`.
-
-If your app uses another request library, such as Axios, those requests may not be captured unless that library uses `fetch()` internally.
