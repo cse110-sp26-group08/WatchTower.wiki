@@ -2,6 +2,13 @@
 
 Welcome to the WatchTower project wiki. This wiki explains what WatchTower does, how the repository is organized, how to run the app locally, and how developers can integrate the WatchTower collector into their own web apps.
 
+## Wiki Pages
+
+* [[Home](https://chatgpt.com/c/Home)](Home)
+* [[Local Setup](https://chatgpt.com/c/Local-Setup)](Local-Setup)
+* [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector)
+* [[Testing](https://chatgpt.com/c/Testing)](Testing)
+
 ## Project Overview
 
 WatchTower is a web monitoring application for developers who want a simple way to track the health of their web apps. After creating an account, users can register one or more applications, monitor their uptime, collect frontend error data, collect performance metrics, and receive alerts when a monitored app appears to be down.
@@ -17,6 +24,8 @@ WatchTower can periodically check whether a registered app URL is reachable. The
 ### Error Tracking
 
 The collector can capture JavaScript errors from a monitored frontend app and send them to WatchTower. These events may include an error message, stack trace, URL, severity, release version, and timestamp.
+
+For setup instructions, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
 
 ### Performance Tracking
 
@@ -49,11 +58,15 @@ WatchTower includes downtime notification logic. The intended behavior is to avo
 * bcrypt for password handling
 * Jest and Supertest for testing
 
+For test instructions, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
+
 ### Monitoring Collector
 
 * `collector.js`
 * Added directly to a monitored web app
 * Sends error and performance events to the WatchTower backend
+
+For collector setup, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
 
 ## Repository Structure
 
@@ -86,6 +99,8 @@ WatchTower/
 ```
 
 ## Getting Started
+
+For full setup instructions, see [[Local Setup](https://chatgpt.com/c/Local-Setup)](Local-Setup).
 
 ### Prerequisites
 
@@ -148,6 +163,8 @@ npm test
 
 This delegates to the backend test script.
 
+For more details, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
+
 ## Using WatchTower
 
 ### 1. Create an Account
@@ -161,6 +178,8 @@ On the app selection page, create a monitored app by entering its name and, opti
 After the app is created, WatchTower associates the app with an API key. This API key is used by the collector script to send telemetry data to the backend.
 
 ### 3. Add the Collector to Your App
+
+For full collector setup instructions, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
 
 Copy `collector.js` into the web app you want to monitor. For example:
 
@@ -285,6 +304,8 @@ Useful backend areas:
 * `backend/util/` — database, email, and downtime utilities
 * `backend/tests/` — Jest/Supertest test coverage
 
+For backend test instructions, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
+
 ### Frontend Development
 
 The frontend is currently served as static pages through Express.
@@ -313,17 +334,8 @@ Collector responsibilities may include:
 * Sending event data with the app API key
 * Including release/version information when available
 
-
+For setup instructions, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
 
 ## Roadmap / Future Ideas
 
-Future WatchTower improvements could include:
-
-* Connecting errors to deployment metadata such as commit SHA, release version, and developer name
-* More detailed error filtering by page, severity, browser, timestamp, or release
-* Version stability comparisons showing uptime and bug count per release
-* Dashboard customization with toggleable widgets
-* Multiple chart types such as line charts, bar charts, and tables
-* More robust production email support through a real email provider
-
-
+Check the `backlog.md` file for future features we did not get to.
