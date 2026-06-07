@@ -25,7 +25,7 @@ WatchTower can periodically check whether a registered app URL is reachable. The
 
 The collector can capture JavaScript errors from a monitored frontend app and send them to WatchTower. These events may include an error message, stack trace, URL, severity, release version, and timestamp.
 
-For setup instructions, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
+For setup instructions, see [Setting up collector](https://chatgpt.com/c/Setting-up-collector).
 
 ### Performance Tracking
 
@@ -58,7 +58,7 @@ WatchTower includes downtime notification logic. The intended behavior is to avo
 * bcrypt for password handling
 * Jest and Supertest for testing
 
-For test instructions, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
+For test instructions, see [Testing](https://chatgpt.com/c/Testing).
 
 ### Monitoring Collector
 
@@ -66,7 +66,7 @@ For test instructions, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
 * Added directly to a monitored web app
 * Sends error and performance events to the WatchTower backend
 
-For collector setup, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
+For collector setup, see [Setting up collector](https://chatgpt.com/c/Setting-up-collector).
 
 ## Repository Structure
 
@@ -100,7 +100,7 @@ WatchTower/
 
 ## Getting Started
 
-For full setup instructions, see [[Local Setup](https://chatgpt.com/c/Local-Setup)](Local-Setup).
+For full setup instructions, see [Local Setup](https://chatgpt.com/c/Local-Setup).
 
 ### Prerequisites
 
@@ -163,7 +163,7 @@ npm test
 
 This delegates to the backend test script.
 
-For more details, see [[Testing](https://chatgpt.com/c/Testing)](Testing).
+For more details, see [Testing](https://chatgpt.com/c/Testing).
 
 ## Using WatchTower
 
@@ -334,7 +334,7 @@ Collector responsibilities may include:
 * Sending event data with the app API key
 * Including release/version information when available
 
-For setup instructions, see [[Setting up collector](https://chatgpt.com/c/Setting-up-collector)](Setting-up-collector).
+For setup instructions, see [Setting up collector](https://chatgpt.com/c/Setting-up-collector).
 
 ## Roadmap / Future Ideas
 
