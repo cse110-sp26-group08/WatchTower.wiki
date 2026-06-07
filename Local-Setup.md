@@ -1,32 +1,201 @@
+# Local Setup
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Local Setup</h1><p>This page explains how to run WatchTower locally for development.</p><h2>Prerequisites</h2><p>Before starting, make sure you have:</p><ul><li><p>Node.js installed</p></li><li><p>npm installed</p></li><li><p>Access to the project’s environment variables</p></li><li><p>A PostgreSQL-compatible database connection string for the current <code inline="">main</code> branch</p></li></ul><p>WatchTower uses a Node/Express backend, a static frontend served by the backend, and a PostgreSQL database through Drizzle ORM.</p><h2>1. Clone the Repository</h2><pre><code class="language-bash">git clone https://github.com/cse110-sp26-group08/WatchTower.git
+This page explains how to run WatchTower locally for development.
+
+## Prerequisites
+
+Before starting, make sure you have:
+
+* Node.js installed
+* npm installed
+* Access to the project’s environment variables
+* A PostgreSQL-compatible database connection string for the current `main` branch
+
+WatchTower uses a Node/Express backend, a static frontend served by the backend, and a PostgreSQL database through Drizzle ORM.
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/cse110-sp26-group08/WatchTower.git
 cd WatchTower
-</code></pre><h2>2. Install Dependencies</h2><p>From the root <code inline="">WatchTower/</code> directory, install the backend dependencies:</p><pre><code class="language-bash">npm install --prefix backend
-</code></pre><p>This installs the packages needed by the Express backend.</p><h2>3. Add Environment Files</h2><p>Create the following two files inside the <code inline="">backend/</code> directory:</p><pre><code class="language-text">WatchTower/
+```
+
+## 2. Install Dependencies
+
+From the root `WatchTower/` directory, install the backend dependencies:
+
+```bash
+npm install --prefix backend
+```
+
+This installs the packages needed by the Express backend.
+
+## 3. Add Environment Files
+
+Create the following two files inside the `backend/` directory:
+
+```text
+WatchTower/
 └── backend/
     ├── .env
     └── .env.test
-</code></pre><p>Both files should use this general structure:</p><pre><code class="language-env">DATABASE_URL=&lt;your-postgres-connection-string&gt;
-PORT=3000
-SESSION_SECRET=&lt;your-session-secret&gt;
-</code></pre><h3>Environment Variable Notes</h3>
-Variable | Purpose
--- | --
-DATABASE_URL | Connection string for the PostgreSQL database
-PORT | Local port for the Express server
-SESSION_SECRET | Secret used by Express sessions
+```
 
-<p>Some routes require an active login session.</p><h2>9. Troubleshooting</h2><h3><code inline="">DATABASE_URL</code> Error</h3><p>If the app cannot connect to the database, check that:</p><ul><li><p><code inline="">backend/.env</code> exists</p></li><li><p><code inline="">DATABASE_URL</code> is filled in</p></li><li><p>The database URL is valid</p></li><li><p>The database service is running and reachable</p></li></ul><h3>Port Already in Use</h3><p>If port <code inline="">3000</code> is already being used, change the port in <code inline="">backend/.env</code>:</p><pre><code class="language-env">PORT=3001
-</code></pre><p>Then open:</p><pre><code class="language-text">http://localhost:3001
-</code></pre><h3>Missing Tables or Schema Errors</h3><p>Run the backend start command so migrations are applied:</p><pre><code class="language-bash">npm --prefix backend start
-</code></pre><h3>Login or Session Issues</h3><p>If login does not persist, check that <code inline="">SESSION_SECRET</code> is set in <code inline="">backend/.env</code>.</p><p>For local development, the backend has a fallback session secret, but using an explicit value is better.</p><h3>Dependency Issues</h3><p>If packages seem outdated or missing, reinstall backend dependencies:</p><pre><code class="language-bash">rm -rf backend/node_modules
-npm install --prefix backend
-</code></pre><p>On Windows PowerShell, use:</p><pre><code class="language-powershell">Remove-Item -Recurse -Force backend/node_modules
-npm install --prefix backend
-</code></pre><h2>10. Notes for Older Branches</h2><p>The current <code inline="">main</code> branch uses PostgreSQL with Drizzle ORM.</p><p>Some older branches may use MongoDB instead. For those branches, the environment file may use:</p><pre><code class="language-env">MONGODB_URI=&lt;your-mongodb-connection-string&gt;
+Both files should use this general structure:
+
+```env
+DATABASE_URL=<your-postgres-connection-string>
 PORT=3000
-</code></pre><p>Check the branch README or ask the team before switching database setups.</p><h2>11. Quick Setup Checklist</h2><ul class="contains-task-list"><li class="task-list-item"><p><input type="checkbox" disabled=""> Clone the repo</p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Run <code inline="">npm install --prefix backend</code></p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Add <code inline="">backend/.env</code></p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Add <code inline="">backend/.env.test</code></p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Confirm <code inline="">DATABASE_URL</code> is set</p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Run <code inline="">npm start</code> or <code inline="">npm --prefix backend start</code></p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Open <code inline="">http://localhost:3000</code></p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Create an account</p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Register a test app</p></li><li class="task-list-item"><p><input type="checkbox" disabled=""> Confirm dashboard loads successfully</p></li></ul></body></html><!--EndFragment-->
-</body>
-</html>
+SESSION_SECRET=<your-session-secret>
+```
+
+### Environment Variable Notes
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Connection string for the PostgreSQL database |
+| `PORT` | Local port for the Express server |
+| `SESSION_SECRET` | Secret used by Express sessions |
+
+Do not commit `.env` or `.env.test`.
+
+## 4. Start the App
+
+From the root directory, run:
+
+```bash
+npm start
+```
+
+Then open:
+
+```text
+http://localhost:3000
+```
+
+You should see the WatchTower landing page.
+
+## 5. Alternative Backend Start Command
+
+If the app needs database migrations before starting, run the backend start script directly:
+
+```bash
+npm --prefix backend start
+```
+
+The backend start script runs Drizzle migrations first, then starts the Express server.
+
+Use this command if you see database table or schema-related errors when running the app.
+
+## 6. Run Tests
+
+From the root directory:
+
+```bash
+npm test
+```
+
+This delegates to the backend test command.
+
+You can also run the backend tests directly:
+
+```bash
+npm --prefix backend test
+```
+
+## 7. Local Development Flow
+
+A typical local development workflow is:
+
+```bash
+git pull
+npm install --prefix backend
+npm --prefix backend start
+```
+
+Then visit:
+
+```text
+http://localhost:3000
+```
+
+After the app is running, you can:
+
+1. Create a user account.
+2. Log in.
+3. Register an app to monitor.
+4. Copy the generated API key.
+5. Add `collector.js` to a test frontend project.
+6. View collected errors and performance metrics in the dashboard.
+
+## 8. Useful Local Routes
+
+| Route | Description |
+|---|---|
+| `/` | Landing page |
+| `/login` | Login page |
+| `/signup` | Signup page |
+| `/apps` | App selection page |
+| `/dashboard` | Main dashboard |
+| `/docs` | Collector setup docs |
+| `/advanced-performance-metrics` | Detailed performance metrics |
+| `/advanced-error-metrics` | Detailed error metrics |
+| `/settings` | User settings page |
+
+Some routes require an active login session.
+
+## 9. Troubleshooting
+
+### `DATABASE_URL` Error
+
+If the app cannot connect to the database, check that:
+
+* `backend/.env` exists
+* `DATABASE_URL` is filled in
+* The database URL is valid
+* The database service is running and reachable
+
+### Port Already in Use
+
+If port `3000` is already being used, change the port in `backend/.env`:
+
+```env
+PORT=3001
+```
+
+Then open:
+
+```text
+http://localhost:3001
+```
+
+### Missing Tables or Schema Errors
+
+Run the backend start command so migrations are applied:
+
+```bash
+npm --prefix backend start
+```
+
+### Login or Session Issues
+
+If login does not persist, check that `SESSION_SECRET` is set in `backend/.env`.
+
+For local development, the backend has a fallback session secret, but using an explicit value is better.
+
+### Dependency Issues
+
+If packages seem outdated or missing, reinstall backend dependencies:
+
+```bash
+rm -rf backend/node_modules
+npm install --prefix backend
+```
+
+On Windows PowerShell, use:
+
+```powershell
+Remove-Item -Recurse -Force backend/node_modules
+npm install --prefix backend
+```
+
