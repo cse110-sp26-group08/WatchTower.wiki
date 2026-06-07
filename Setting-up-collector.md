@@ -54,6 +54,7 @@ A common location is:
 /scripts/collector.js
 ```
 
+Additionally, go to the doc's page on the Watchtower and download the collector.js file there.
 ## 3. Add the Script Tag
 
 Add the collector script to each HTML page you want WatchTower to monitor.
@@ -291,39 +292,7 @@ const baseUrl = "https://watchtower.example.com";
 
 After changing the backend URL, redeploy or recopy the updated `collector.js` into the monitored project.
 
-## 11. Full HTML Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Example App</title>
-</head>
-<body>
-  <h1>Example App</h1>
-
-  <button id="error-button">Trigger Test Error</button>
-
-  <script
-    id="collector-script"
-    src="/scripts/collector.js"
-    data-apikey="YOUR_API_KEY"
-    data-release="1.0.0">
-  </script>
-
-  <script>
-    document.getElementById("error-button").addEventListener("click", () => {
-      throw new Error("Test error from Example App");
-    });
-  </script>
-</body>
-</html>
-```
-
-After clicking the button, WatchTower should receive an error event.
-
-## 12. Troubleshooting
+## 11. Troubleshooting
 
 ### No Data Appears in WatchTower
 
